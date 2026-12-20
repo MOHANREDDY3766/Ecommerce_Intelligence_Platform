@@ -30,3 +30,25 @@ https://doi.org/10.24432/C5BW33
 Dataset license: CC BY 4.0.
 
 Historical records are from 2010–2011. Incoming orders are simulated for demonstration purposes.
+## Live Application
+
+https://mohan-ecommerce-intelligence.streamlit.app/
+
+## Automated Data Ingestion
+
+GitHub Actions is configured to generate and insert
+10 simulated orders every 15 minutes into Supabase
+PostgreSQL.
+
+The Streamlit dashboard refreshes live order metrics
+every 30 seconds during an active session.
+
+Database credentials are managed through environment
+variables and cloud secrets.
+
+## Project Limitations
+
+- Historical retail data is from 2010–2011.
+- Incoming live orders are simulated.
+- Sales forecasts are based on historical patterns.
+- Scheduled workflow executions may be delayed.
