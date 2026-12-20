@@ -1,0 +1,37 @@
+name: Live Order Ingestion
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Download project code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install sqlalchemy psycopg2-binary python-dotenv
+
+      - name: Generate and load new orders
+        env:
+          DB_HOST: aws-1-eu-west-1.pooler.supabase.com
+          DB_PORT: "5432"
+          DB_NAME: postgres
+          DB_USER: pipeline_writer.ajdvxoxziubgqxnltabn
+          DB_PASSWORD: ${{ secrets.PIPELINE_DB_PASSWORD }}
+        run: python src/simulate_orders.py
